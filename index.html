@@ -95,9 +95,9 @@
         support,
         totalARR,
         msrp,
-        partnerNewPrice: msrp * 0.70,
+        partnerNewPrice: msrp * 0.75,
         partnerRenPrice: msrp * 0.85,
-        marginNew$: msrp * 0.30,
+        marginNew$: msrp * 0.25,
         marginRen$: msrp * 0.15,
         addSupport: !!item.addSupport,
         lines
@@ -197,7 +197,7 @@
       const meta = PRODUCTS[item.productKey] || PRODUCTS.rct;
       return `
         <div class="rounded-xl border border-gray-200 bg-white p-4" data-item="${item.id}">
-          <div class="grid grid-cols-1 sm:grid-cols-6 gap-4 items-end">
+          <div class="grid grid-cols-1 sm:grid-cols-6 gap-4 items-center">
             <label class="flex flex-col gap-1 text-sm sm:col-span-2">
               <span class="text-gray-500">Product</span>
               <select class="mt-1 rounded-lg border border-gray-300 bg-white px-3 py-2 text-sm focus:border-[#2563eb] focus:ring-[#2563eb]" data-action="change-product" aria-label="Product">
@@ -209,7 +209,6 @@
               <input class="mt-1 rounded-lg border border-gray-300 bg-white px-3 py-2 text-sm focus:border-[#2563eb] focus:ring-[#2563eb]"
                      type="text" inputmode="numeric" pattern="[0-9]*" autocomplete="off" autocorrect="off" spellcheck="false"
                      value="${item.endpointsText}" data-action="edit-endpoints" aria-label="Endpoint count">
-              <span class="text-xs text-gray-400 mt-1">${meta.name}</span>
             </label>
             <label class="flex items-center gap-2 text-sm sm:col-span-1">
               <input type="checkbox" ${item.addSupport?'checked':''} class="h-4 w-4 rounded border-gray-300 text-[#2563eb] focus:ring-[#2563eb]" data-action="toggle-support" aria-label="Add premium support">
@@ -339,7 +338,7 @@
                       <td class="px-4 py-3 text-gray-900">${it.productName}</td>
                       <td class="px-4 py-3 text-gray-900">${it.endpoints.toLocaleString()}</td>
                       <td class="px-4 py-3 font-mono text-gray-900">${money(it.msrp)}</td>
-                      <td class="px-4 py-3 text-gray-900">30%</td>
+                      <td class="px-4 py-3 text-gray-900">25%</td>
                       <td class="px-4 py-3 font-mono text-gray-900">${money(it.marginNew$)}</td>
                       <td class="px-4 py-3 font-mono text-gray-900">${money(it.partnerNewPrice)}</td>
                       <td class="px-4 py-3 text-gray-900">15%</td>
@@ -431,7 +430,7 @@
         'Below is a breakdown of pricing with MSRP, partner margin, and partner price:',
         '| Type | MSRP (List) | Margin % | Margin $ | Partner Price |',
         '|------------|-------------|----------|-----------|---------------|',
-        `| Net New | ${money(m.totals.msrp)} | 30% | ${money(m.totals.marginNew$)}| ${money(m.totals.partnerNew)} |`,
+        `| Net New | ${money(m.totals.msrp)} | 25% | ${money(m.totals.marginNew$)}| ${money(m.totals.partnerNew)} |`,
         `| Renewal | ${money(m.totals.msrp)} | 15% | ${money(m.totals.marginRen$)}| ${money(m.totals.partnerRen)} |`,
         `| **Total** | ${money(m.totals.msrp)} | – | – | – |`,
         '',
